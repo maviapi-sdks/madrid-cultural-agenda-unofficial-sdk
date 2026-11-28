@@ -1,0 +1,24 @@
+{
+  "name": "maviapi-sdks/madrid-cultural-agenda-unofficial-sdk",
+  "description": "Unofficial Madrid Cultural Agenda API client",
+  "type": "library",
+  "license": "MIT",
+  "keywords": [
+    "madrid-cultural-agenda",
+    "madrid-cultural-agenda-api",
+    "unofficial",
+    "sdk",
+    "maviapi"
+  ],
+  "homepage": "https://maviapi.com/apis/madrid-cultural-agenda",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "classmap": [
+      "php/"
+    ]
+  }
+}

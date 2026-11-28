@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "madrid-cultural-agenda-unofficial-sdk"
+version = "0.1.0"
+description = "Unofficial Madrid Cultural Agenda API client"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+keywords = ["madrid-cultural-agenda", "madrid-cultural-agenda-api", "unofficial", "sdk", "maviapi"]
+
+[project.urls]
+Homepage = "https://maviapi.com/apis/madrid-cultural-agenda"
+Repository = "https://github.com/maviapi-sdks/madrid-cultural-agenda-unofficial-sdk"
+
+[tool.setuptools]
+packages = ["madrid_cultural_agenda_sdk"]

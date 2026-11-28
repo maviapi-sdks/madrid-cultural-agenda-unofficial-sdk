@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>MadridCulturalAgendaSdk</RootNamespace>
+    <Version>0.1.0</Version>
+    <Description>Unofficial Madrid Cultural Agenda API client</Description>
+    <RepositoryUrl>https://github.com/maviapi-sdks/madrid-cultural-agenda-unofficial-sdk</RepositoryUrl>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,32 @@
+{
+  "name": "madrid-cultural-agenda-unofficial-sdk",
+  "version": "0.1.0",
+  "description": "Unofficial Madrid Cultural Agenda API client",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./javascript/index.d.ts",
+      "default": "./javascript/index.js"
+    }
+  },
+  "types": "./javascript/index.d.ts",
+  "files": [
+    "javascript"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "madrid-cultural-agenda",
+    "madrid-cultural-agenda-api",
+    "unofficial",
+    "sdk",
+    "maviapi"
+  ],
+  "homepage": "https://maviapi.com/apis/madrid-cultural-agenda",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/maviapi-sdks/madrid-cultural-agenda-unofficial-sdk.git"
+  },
+  "license": "MIT"
+}
