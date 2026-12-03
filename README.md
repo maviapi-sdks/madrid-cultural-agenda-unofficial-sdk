@@ -152,7 +152,7 @@ Console.WriteLine(result);
 
 | Endpoint | What it returns | Credits per call |
 |---|---|---|
-| [`GET /events`](#get-events) | Cultural events of Madrid's city agenda whose date range overlaps a window, including events already running when the window starts, ordered by start date then id. | 5 |
+| [`GET /events`](#get-events) | Cultural events of Madrid's city agenda whose date range overlaps a window, ordered by start date then id, in pages. | 5 |
 
 Try each one in the browser on the [Madrid Cultural Agenda API page](https://maviapi.com/apis/madrid-cultural-agenda?utm_source=github&utm_medium=readme&utm_campaign=sdk-madrid-cultural-agenda).
 
@@ -175,11 +175,13 @@ A request the API answers with an error status raises an `ApiError` (in Go, retu
 
 ## Endpoint reference
 
-Base URL: `https://api.maviapi.com/v1/sites/madrid-cultural-agenda`. API version 2026-11-27. The same contract is in [`openapi.json`](openapi.json).
+Base URL: `https://api.maviapi.com/v1/sites/madrid-cultural-agenda`. API version 2026-12-02. The same contract is in [`openapi.json`](openapi.json).
 
 ### `GET /events`
 
-Cultural events of Madrid's city agenda whose date range overlaps a window, including events already running when the window starts, ordered by start date then id. Each event has its venue (address, district, neighbourhood, coordinates), start/end, weekly schedule and excluded days, price and free flag, category, audience and organizer. Returns one page plus the total for the query, page count and whether another page exists. The city publishes its agenda about 100 days ahead, so windows further out return only what it already lists.
+Cultural events of Madrid's city agenda whose date range overlaps a window, ordered by start date then id, in pages.
+
+Events already running when the window starts are included. Also returns the total for the query, the page count and whether another page exists. The city publishes its agenda about 100 days ahead, so windows further out return only what it already lists.
 
 Each successful request uses 5 credits.
 

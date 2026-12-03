@@ -51,13 +51,13 @@ class MadridCulturalAgendaClient:
 
     def events(self, *, days: Optional[int] = None, page: Optional[int] = None, page_size: Optional[int] = None, category: Optional[str] = None, from_: Optional[str] = None, to: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
         """
-        Cultural events of Madrid's city agenda whose date range overlaps a window,
-        including events already running when the window starts, ordered by start date then
-        id. Each event has its venue (address, district, neighbourhood, coordinates),
-        start/end, weekly schedule and excluded days, price and free flag, category,
-        audience and organizer. Returns one page plus the total for the query, page count
-        and whether another page exists. The city publishes its agenda about 100 days ahead,
-        so windows further out return only what it already lists.
+        Cultural events of Madrid's city agenda whose date range overlaps a window, ordered
+        by start date then id, in pages.
+
+        Events already running when the window starts are included. Also returns the total
+        for the query, the page count and whether another page exists. The city publishes
+        its agenda about 100 days ahead, so windows further out return only what it already
+        lists.
 
         Each successful request uses 5 credits.
 

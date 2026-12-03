@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Madrid Cultural Agenda API",
-    "version": "2026-11-27",
+    "version": "2026-12-02",
     "description": "Madrid city council's cultural agenda: theatre, music, exhibitions, workshops, kids' activities and more in municipal venues, filtered by a date window, with venue, schedule, price and free flag.\n\nEvery request needs an API key in the `Authorization: Bearer <key>` header. Create one at https://maviapi.com/dashboard/keys. A successful request uses one credit, unless its operation says more (`x-credits`). That price covers 200 rows (or the operation's `x-credits-rows`); a request that returns more pays it again for each further page of that many rows. The `x-maviapi-credits` response header says what a request cost. A query param an operation does not take is ignored and named in the `x-maviapi-unknown-params` response header; send the `x-maviapi-strict: 1` request header to have such a request refused with a free `400 unknown_param` instead.\n\nEndpoint reference with live examples: https://maviapi.com/apis/madrid-cultural-agenda",
     "termsOfService": "https://maviapi.com/terms"
   },
@@ -25,7 +25,7 @@
       "get": {
         "operationId": "events",
         "summary": "Events",
-        "description": "Cultural events of Madrid's city agenda whose date range overlaps a window, including events already running when the window starts, ordered by start date then id. Each event has its venue (address, district, neighbourhood, coordinates), start/end, weekly schedule and excluded days, price and free flag, category, audience and organizer. Returns one page plus the total for the query, page count and whether another page exists. The city publishes its agenda about 100 days ahead, so windows further out return only what it already lists.\n\nEach successful request uses 5 credits.",
+        "description": "Cultural events of Madrid's city agenda whose date range overlaps a window, ordered by start date then id, in pages.\n\nEvents already running when the window starts are included. Also returns the total for the query, the page count and whether another page exists. The city publishes its agenda about 100 days ahead, so windows further out return only what it already lists.\n\nEach successful request uses 5 credits.",
         "x-credits": 5,
         "parameters": [
           {
