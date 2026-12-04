@@ -49,7 +49,7 @@ class MadridCulturalAgendaClient:
         self.base_url = root.rstrip("/") + "/v1/sites/madrid-cultural-agenda"
         self.timeout = timeout
 
-    def events(self, *, days: Optional[int] = None, page: Optional[int] = None, page_size: Optional[int] = None, category: Optional[str] = None, from_: Optional[str] = None, to: Optional[str] = None, undefined: Optional[str] = None) -> Dict[str, Any]:
+    def events(self, *, days: Optional[int] = None, page: Optional[int] = None, page_size: Optional[int] = None, category: Optional[str] = None, from_: Optional[str] = None, to: Optional[str] = None, max_age: Optional[int] = None) -> Dict[str, Any]:
         """
         Cultural events of Madrid's city agenda whose date range overlaps a window, ordered
         by start date then id, in pages.
@@ -73,9 +73,11 @@ class MadridCulturalAgendaClient:
             is that single day
           to (string): window end date YYYY-MM-DD, inclusive. Without from, the window
             starts today
-          undefined (string)
+          max_age (integer): Serve a stored answer only when it was read at most this many
+            seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
+            other value is 400 invalid_max_age
         """
-        return self._get("/events", {"days": days, "page": page, "page_size": page_size, "category": category, "from": from_, "to": to, undefined: undefined})
+        return self._get("/events", {"days": days, "page": page, "page_size": page_size, "category": category, "from": from_, "to": to, "max_age": max_age})
 
     def _get(self, path: str, params: Dict[str, Any]) -> Dict[str, Any]:
         query = {}

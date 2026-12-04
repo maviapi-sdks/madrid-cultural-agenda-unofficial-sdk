@@ -60,13 +60,15 @@ class MadridCulturalAgendaClient
      *     is that single day
      *   $to (string): window end date YYYY-MM-DD, inclusive. Without from, the window
      *     starts today
-     *   $undefined (string)
+     *   $max_age (integer): Serve a stored answer only when it was read at most this
+     *     many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true.
+     *     Any other value is 400 invalid_max_age
      *
      * @return array<string, mixed>
      */
-    public function events(?int $days = null, ?int $page = null, ?int $page_size = null, ?string $category = null, ?string $from = null, ?string $to = null, ?string $undefined = null): array
+    public function events(?int $days = null, ?int $page = null, ?int $page_size = null, ?string $category = null, ?string $from = null, ?string $to = null, ?int $max_age = null): array
     {
-        return $this->get('/events', ['days' => $days, 'page' => $page, 'page_size' => $page_size, 'category' => $category, 'from' => $from, 'to' => $to, undefined => $undefined]);
+        return $this->get('/events', ['days' => $days, 'page' => $page, 'page_size' => $page_size, 'category' => $category, 'from' => $from, 'to' => $to, 'max_age' => $max_age]);
     }
 
     /**

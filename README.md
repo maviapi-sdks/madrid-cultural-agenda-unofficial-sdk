@@ -195,7 +195,7 @@ Parameters:
 - `category` (string, optional): activity type, a top-level type (includes its subtypes) or a subtype such as Musica/Flamenco. Case and accents do not matter. An unknown type is an error listing the known ones.
 - `from` (string, optional): window start date YYYY-MM-DD; overrides days. Alone, the window is that single day.
 - `to` (string, optional): window end date YYYY-MM-DD, inclusive. Without from, the window starts today.
-- `undefined` (string, optional)
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
