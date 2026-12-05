@@ -75,6 +75,10 @@ func New(apiKey string) *Client {
 //
 // Each successful request uses 5 credits.
 //
+// An answer is kept up to 6 hours and given again to the same request; `age` (or the
+// `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or
+// `max_age=0` to read the site now.
+//
 // Parameters:
 //
 //   - days (integer): window from today (Madrid time) through today + days; 0 = today
@@ -89,8 +93,9 @@ func New(apiKey string) *Client {
 //   - to (string): window end date YYYY-MM-DD, inclusive. Without from, the window
 //     starts today
 //   - max_age (integer): Serve a stored answer only when it was read at most this many
-//     seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any
-//     other value is 400 invalid_max_age
+//     seconds ago (0 to 86400); older, the site is read again. Without it a stored
+//     answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is
+//     refresh=true. Any other value is 400 invalid_max_age
 func (c *Client) Events(ctx context.Context, params Params) (json.RawMessage, error) {
 	return c.get(ctx, "/events", params)
 }

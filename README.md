@@ -185,6 +185,8 @@ Events already running when the window starts are included. Also returns the tot
 
 Each successful request uses 5 credits.
 
+An answer is kept up to 6 hours and given again to the same request; `age` (or the `Age` header) says how old it is. Send `max_age` in seconds for a younger one, or `max_age=0` to read the site now.
+
 Methods: `events` (Python, JavaScript/TypeScript, PHP, Ruby, Java) · `Events` (Go) · `EventsAsync` (C#)
 
 Parameters:
@@ -195,7 +197,7 @@ Parameters:
 - `category` (string, optional): activity type, a top-level type (includes its subtypes) or a subtype such as Musica/Flamenco. Case and accents do not matter. An unknown type is an error listing the known ones.
 - `from` (string, optional): window start date YYYY-MM-DD; overrides days. Alone, the window is that single day.
 - `to` (string, optional): window end date YYYY-MM-DD, inclusive. Without from, the window starts today.
-- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. 0 is refresh=true. Any other value is 400 invalid_max_age.
+- `max_age` (integer, optional): Serve a stored answer only when it was read at most this many seconds ago (0 to 86400); older, the site is read again. Without it a stored answer is served up to the operation's x-maviapi-stored-for seconds old. 0 is refresh=true. Any other value is 400 invalid_max_age.
 
 <details>
 <summary>Example response</summary>
